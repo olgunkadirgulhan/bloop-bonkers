@@ -4769,6 +4769,22 @@
       ],
       "room": "hotel",
       "seed": 520450
+    },
+    {
+      "id": "8WAV1kCMYc4",
+      "date": "2026-11-28 18:50",
+      "kind": "short",
+      "title": "Normal People vs Psychopaths (Olive & Soup) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "pip",
+      "gags": [
+        "olive",
+        "soup",
+        "curry"
+      ],
+      "room": "studio",
+      "seed": 51340
     }
   ]
 }
