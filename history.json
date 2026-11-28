@@ -4752,6 +4752,23 @@
       ],
       "room": "spaceship",
       "seed": 567729
+    },
+    {
+      "id": "-WpifodQqpU",
+      "date": "2026-11-28 17:51",
+      "kind": "short",
+      "title": "Normal vs Psychopath 😂 Bread & Jelly Beans",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "pepper",
+      "gags": [
+        "bread",
+        "jellybean",
+        "plushwhale",
+        "puzzlecube"
+      ],
+      "room": "hotel",
+      "seed": 520450
     }
   ]
 }
