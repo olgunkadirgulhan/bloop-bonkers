@@ -4801,6 +4801,22 @@
       ],
       "room": "diner",
       "seed": 696933
+    },
+    {
+      "id": "n-ZroGoqjZ0",
+      "date": "2026-11-29 17:50",
+      "kind": "short",
+      "title": "NORMAL vs PSYCHO: Golf Ball & Water Balloon Edition 🤪",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "pepper",
+      "gags": [
+        "golf",
+        "waterballoon",
+        "gummy"
+      ],
+      "room": "garage",
+      "seed": 177091
     }
   ]
 }
