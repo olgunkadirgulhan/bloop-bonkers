@@ -4785,6 +4785,22 @@
       ],
       "room": "studio",
       "seed": 51340
+    },
+    {
+      "id": "krFiP4pEJv8",
+      "date": "2026-11-29 13:49",
+      "kind": "short",
+      "title": "Me at 8 AM vs 3 AM: Tambourine & Teddy Bear 🌙",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "bloop",
+      "gags": [
+        "tambourine",
+        "teddy",
+        "perfume"
+      ],
+      "room": "diner",
+      "seed": 696933
     }
   ]
 }
