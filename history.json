@@ -4817,6 +4817,22 @@
       ],
       "room": "garage",
       "seed": 177091
+    },
+    {
+      "id": "LK0CtboeWs4",
+      "date": "2026-11-29 18:50",
+      "kind": "short",
+      "title": "Level 1 vs Level 100: Piano & Egg 🔥",
+      "privacy": "public",
+      "format": "level",
+      "cast": "grumbo",
+      "gags": [
+        "piano",
+        "egg",
+        "kebab"
+      ],
+      "room": "bedroom",
+      "seed": 770684
     }
   ]
 }
