@@ -47,6 +47,11 @@ CAST = {
     'nova': dict(name='Nova', color=(250, 175, 150), shoe=(150, 90, 200), acc='crown'),
     'pepper': dict(name='Pepper', color=(200, 90, 160), shoe=(250, 210, 60), acc='scarf'),
     'jojo': dict(name='Jojo', color=(240, 228, 215), shoe=(230, 60, 90), acc='ponytail'),
+    # 2026-11-30 yeni oyuncular
+    'gus': dict(name='Gus', color=(95, 105, 120), shoe=(220, 40, 60), acc='tophat'),
+    'fizz': dict(name='Fizz', color=(255, 225, 70), shoe=(90, 200, 250), acc='partyhat'),
+    'vex': dict(name='Vex', color=(150, 40, 60), shoe=(30, 30, 38), acc='horns'),
+    'tango': dict(name='Tango', color=(255, 170, 120), shoe=(60, 60, 75), acc='bandana'),
 }
 
 # (üst etiket, alt etiket, kapanış sorusu)
@@ -60,6 +65,11 @@ FORMATS = {
     'clock': ('ME AT 8 AM', 'ME AT 3 AM', 'WHICH ONE ARE YOU?'),
     # 2026-10-12 rakip analizi: 'What parents see vs what I see' 212M izlenme → kendi versiyonumuz
     'see': ('WHAT THEY SEE', 'WHAT I SEE', 'SO TRUE?'),
+    # 2026-11-30 yeni formatlar (kullanıcı: yeni formatlar) — yetişkin/genç kitle, Dex/Mom vs Dad'den farklı çerçeve
+    'payday': ('BEFORE PAYDAY', 'AFTER PAYDAY', 'BE HONEST...'),
+    'monday': ('MONDAY ME', 'FRIDAY ME', 'WHICH DAY IS IT?'),
+    'diet': ('DAY 1 OF DIET', 'DAY 3 OF DIET', 'SO TRUE?'),
+    'sleepy': ('8 HOURS OF SLEEP', '2 HOURS OF SLEEP', 'WHICH ONE ARE YOU?'),
 }
 
 # Tek ekran "bir günü" formatı (2026-10-12): bölünmüş ekran yok, karakterin kaotik günü saat kartlarıyla anlatılır.
@@ -460,6 +470,32 @@ def draw_char(img, cx, gy, o):
     if acc == 'headphones':
         d.arc(box(cx - rx - 8, cy - ry - 24, cx + rx + 8, cy + ry * 0.3), 180, 360, fill=(45, 45, 55), width=L(16))
         for s_ in (-1, 1): put_sphere(img, (230, 60, 90), cx + s_ * (rx + 2), cy - 24 * sy, 64, 104, 0.6)
+        d = ImageDraw.Draw(img)
+    # 2026-11-30 yeni oyuncular (kullanıcı: yeni oyuncular) — kendi aksesuarları
+    if acc == 'tophat':
+        top = cy - ry + 14
+        d.rounded_rectangle(box(cx - 92, top - 14, cx + 92, top + 10), radius=L(8), fill=(30, 30, 38), outline=DARK, width=L(4))
+        d.rounded_rectangle(box(cx - 58, top - 120, cx + 58, top - 8), radius=L(8), fill=(30, 30, 38), outline=DARK, width=L(4))
+        d.rectangle(box(cx - 58, top - 40, cx + 58, top - 22), fill=(220, 40, 60))
+    if acc == 'partyhat':
+        top = cy - ry + 10; sw = math.sin(t * 3) * 4
+        tri(img, [(cx - 58, top + 6), (cx + 58, top + 6), (cx + sw, top - 130)], (90, 200, 250))
+        d = ImageDraw.Draw(img)
+        for k_, c_ in enumerate(((255, 220, 60), (255, 90, 150), (255, 255, 255))):
+            y_ = top - 18 - k_ * 36; w_ = 50 - k_ * 14
+            d.ellipse(box(cx + sw * k_ / 3 - 9, y_ - 9, cx + sw * k_ / 3 + 9, y_ + 9), fill=c_)
+        put_sphere(img, (255, 220, 60), cx + sw, top - 136, 30, 30, 0.6)
+        d = ImageDraw.Draw(img)
+    if acc == 'horns':
+        for s_ in (-1, 1):
+            hx = cx + s_ * rx * 0.55; hy = cy - ry * 0.86
+            tri(img, [(hx - 22, hy + 10), (hx + 22, hy + 10), (hx + s_ * 14, hy - 62)], (255, 245, 230))
+        d = ImageDraw.Draw(img)
+    if acc == 'bandana':
+        bc = (230, 50, 60); by_ = cy - ry * 0.7
+        d.chord(box(cx - 0.9 * rx, cy - ry - 8, cx + 0.9 * rx, cy - ry + 150 * sy), 180, 360, fill=bc, outline=DARK, width=L(5))
+        for k_ in range(5): d.ellipse(box(cx - 80 + k_ * 40 - 6, by_ - 40, cx - 80 + k_ * 40 + 6, by_ - 28), fill=(255, 255, 255))
+        tri(img, [(cx + rx * 0.8, by_ - 10), (cx + rx * 1.25, by_ - 40 + math.sin(t * 6) * 8), (cx + rx * 1.2, by_ + 20)], bc)
         d = ImageDraw.Draw(img)
     puff = o.get('puff', 0.0)
     for s in (-1, 1):
@@ -4293,6 +4329,29 @@ FROWS2 = [
     ('sleepingbag', 'SLEEPING BAG', 'Sleeping Bag', 'box', (60, 120, 90), (45, 90, 67), None, '', False, 'admire', 'hide', 'BURRITO MODE!', 'NAP FOREVER.'),
 ]
 register_factory(FROWS2, debut0='2026-10-18', per_group=10)
+
+# 2026-11-30 (kullanıcı: yeni sahneler) herkesin tanıdığı günlük eşyalar + Aralık — Ekim hitleri tanıdık eşyalarla açtı
+FROWS6 = [
+    ('nuggets', 'CHICKEN NUGGETS', 'Nuggets', 'disc', (230, 170, 80), (200, 130, 50), None, '', True, 'use', 'gulp_all', '20 PIECE MEAL!', 'SAUCE? NO.'),
+    ('cereal2', 'LATE NIGHT CEREAL', 'Midnight Cereal', 'cup', (80, 140, 230), (255, 230, 120), (250, 250, 250), '', True, 'use', 'color', 'CEREAL MODE!', 'MILK FIRST.'),
+    ('energydrink', 'ENERGY DRINK', 'Energy Drink', 'bottle', (40, 200, 90), (20, 20, 25), None, 'ZAP', True, 'use', 'spin', 'MAX VOLTS!', 'NO SLEEP.'),
+    ('leftovers', 'FRIDGE LEFTOVERS', 'Leftovers', 'box', (250, 250, 245), (230, 120, 60), None, '', True, 'use', 'gulp_all', 'ALL OF THEM!', 'OOPS.'),
+    ('gingerbread', 'GINGERBREAD MAN', 'Gingerbread', 'disc', (190, 110, 55), (250, 250, 250), None, '', True, 'use', 'hide', 'RUN RUN RUN!', 'CAUGHT YOU.'),
+    ('eggnog', 'EGGNOG', 'Eggnog', 'cup', (250, 240, 210), (200, 140, 70), None, '', True, 'use', 'color', 'NOG GLOW!', 'HO HO HO.'),
+    ('chargercable', 'PHONE CHARGER', 'Phone Charger', 'stick', (250, 250, 250), (60, 60, 70), None, '', False, 'use', 'spin', '1% BATTERY!', '100% ME.'),
+    ('wifi', 'WIFI ROUTER', 'Wifi Router', 'box', (250, 250, 250), (60, 200, 120), None, 'WIFI', False, 'admire', 'spin', 'FULL BARS!', 'CONNECTED.'),
+    ('airfryer', 'AIR FRYER', 'Air Fryer', 'box', (40, 40, 45), (255, 140, 40), None, '', False, 'use', 'explode', 'AIR FRY ALL!', 'CRISPY.'),
+    ('hoodie', 'COMFY HOODIE', 'Hoodie', 'hat', (120, 120, 140), (250, 250, 250), None, '', False, 'use', 'wear', 'HOOD UP!', 'MINE NOW.'),
+    ('slippers', 'FUZZY SLIPPERS', 'Slippers', 'box', (255, 190, 210), (250, 250, 250), None, '', False, 'use', 'launch', 'ZOOM ZOOM!', 'SO COMFY.'),
+    ('vacuum2', 'ROBOT VACUUM', 'Robot Vacuum', 'disc', (50, 50, 60), (60, 200, 240), None, '', False, 'admire', 'launch', 'RIDE IT!', 'CLEAN!'),
+    ('selfiestick', 'SELFIE STICK', 'Selfie Stick', 'stick', (40, 40, 48), (250, 250, 250), None, '', False, 'use', 'spam', '', '1000 PICS.'),
+    ('snowman', 'MINI SNOWMAN', 'Snowman', 'stack', (250, 250, 255), (255, 140, 40), (40, 40, 48), '', False, 'admire', 'giant', 'MEGA SNOWMAN!', 'FROSTY.'),
+    ('ornament', 'CHRISTMAS ORNAMENT', 'Ornament', 'round', (220, 40, 60), (250, 210, 60), None, '', False, 'admire', 'juggle', 'JUGGLE TIME!', 'CAREFUL.'),
+    ('giftbox', 'WRAPPING A GIFT', 'Gift Box', 'box', (60, 160, 90), (230, 40, 60), None, '', False, 'use', 'stack', 'GIFT MOUNTAIN!', 'TAPE!'),
+    ('waterbottle', 'WATER BOTTLE', 'Water Bottle', 'bottle', (90, 170, 240), (250, 250, 250), None, '', True, 'use', 'float', 'HYDRATED!', '8 LITERS.'),
+    ('sock2', 'MISMATCHED SOCKS', 'Socks', 'box', (255, 120, 60), (60, 140, 230), None, '', False, 'use', 'wear', 'SOCK FASHION!', 'ICONIC.'),
+]
+register_factory(FROWS6, debut0='2026-12-01', per_group=4)
 
 def total(plan=None):
     p = plan or PLAN

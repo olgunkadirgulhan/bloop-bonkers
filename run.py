@@ -29,6 +29,12 @@ TITLES = {
     'public': ['In Public vs At Home 😂 {g}', 'Me in Public vs Me at Home ({g}) 🤪', 'In Public vs At Home: {g} 💀'],
     'clock': ['Me at 8 AM vs Me at 3 AM 😂 {g}', '8 AM Me vs 3 AM Me ({g}) 💀', 'Me at 8 AM vs 3 AM: {g} 🌙'],
 }
+# 2026-11-30 yeni formatlar
+TITLES['payday'] = ['Before Payday vs After Payday 💸 {g}', 'Me Before vs After Payday ({g}) 😂', '{c}: Before vs After Payday 💸 ({g})']
+TITLES['monday'] = ['Monday Me vs Friday Me 😂 {g}', 'Me on Monday vs Me on Friday ({g}) 💀', '{c}: Monday vs Friday 😂 ({g})']
+TITLES['diet'] = ['Day 1 of My Diet vs Day 3 😂 {g}', 'Diet Day 1 vs Diet Day 3 ({g}) 💀', '{c} Tries a Diet: Day 1 vs Day 3 🍩 ({g})']
+TITLES['sleepy'] = ['8 Hours of Sleep vs 2 Hours of Sleep 😴 {g}', 'Me After 8 Hours vs 2 Hours of Sleep ({g}) 💀',
+                    '{c}: Well Rested vs No Sleep 😂 ({g})']
 FOOD = {'cookie', 'icecream', 'ketchup', 'cake', 'soda', 'coffee', 'popcorn', 'sandwich', 'pizza', 'chips', 'lemon', 'donut',
         'spaghetti', 'hotsauce', 'pancake', 'cereal', 'egg', 'watermelon', 'banana', 'toast', 'hotdog', 'boba', 'candybowl'}
 # tek ekran "bir günü" formatı (bloop.render_day): son 3 Short'ta yoksa seçilir → ~4 videoda 1
@@ -36,7 +42,7 @@ TITLES['see'] = ['What They See vs What I See 😂 {g}', 'What Others See vs Wha
                  '{c}: What They See vs What I See 🤪 ({g})', 'What They See vs Reality 😂 {g}']
 TITLES['day'] = ["{c}'s Worst Day Ever 😂 ({g})", 'A Totally Normal Day for {c}... 💀 ({g})', '{c} vs Everyday Life 😂 {g}',
                  'POV: You Are {c} for a Day 🤪 ({g})', "Rate {c}'s Day 1-10 😂 {g}", "{c}'s Chaotic Day: {g} 💀"]
-TAGS = {'day': 'dayinthelife', 'see': 'whattheyseevswhatisee', 'psycho': 'normalvspsycho', 'level': 'level1vslevel100', 'expect': 'expectationvsreality',
+TAGS = {'payday': 'payday', 'monday': 'mondayvsfriday', 'diet': 'diet', 'sleepy': 'nosleep', 'day': 'dayinthelife', 'see': 'whattheyseevswhatisee', 'psycho': 'normalvspsycho', 'level': 'level1vslevel100', 'expect': 'expectationvsreality',
         'boss': 'bosswatching', 'public': 'inpublicvsathome', 'clock': '3am'}
 
 
@@ -123,7 +129,15 @@ def pick_plan(hist, rnd, perf=({}, {})):
     # psycho ve level, aynısı 2 kez üst üste olmaz; her 5 videoda bir diğer formatlardan biri (çeşitlilik).
     # 2026-11-30 (tüm videolar): psycho ortanca 6.6K, clock (8 AM vs 3 AM) 3.7K, level 1.1K → psycho 6 : clock 3 : level 1;
     # aynı format 3. kez üst üste gelmez.
-    opts = {'psycho': 6.0, 'clock': 3.0, 'level': 1.0}
+    opts = {'psycho': 6.0, 'clock': 3.0, 'level': 1.0, 'day': 1.5,
+            # 2026-11-30 yeni formatlar: keşif payı 1; ≥3 videodan sonra kendi izlenmesine göre 0.3-4
+            'payday': 1.0, 'monday': 1.0, 'diet': 1.0, 'sleepy': 1.0}
+    if fperf:
+        top = fperf.get('psycho') or max(fperf.values())
+        for k in ('day', 'payday', 'monday', 'diet', 'sleepy'):
+            if sum(1 for v in hist['videos'] if v.get('format') == k) >= 3 and k in fperf:
+                opts[k] = max(0.3, min(4.0, 6.0 * fperf[k] / top))
+    if 'diet' in opts and len(last) and last[-1] == 'diet': opts.pop('diet')
     if len(last) >= 2 and last[-1] == last[-2]:
         opts.pop(last[-1], None)
     fmt = rnd.choices(list(opts), weights=list(opts.values()))[0]
@@ -147,6 +161,9 @@ def pick_plan(hist, rnd, perf=({}, {})):
             print(f'emekli durum: {len(weak)}', flush=True)
     for k in trend_gags(pool):                          # günün aramalarında geçen durum (ör. "normal vs psychopath pizza") 3x
         gw[k] *= 3.0
+    if fmt == 'diet':   # 2026-11-30: diyet formatı yiyecek durumlarıyla
+        for k in pool:
+            if not (k in FOOD or bloop.GAGS[k].get('N') is bloop.FSFX_N[True]): gw[k] = 0.0
     # tekrar cezası: son 6 videoda her kullanım ağırlığı 4'te birine indirir, son videodakiler hiç seçilmez;
     # hiç kullanılmamış gag 2 kat öne çıkar (viral gag'ler her videoya girip içeriği tekrarlamasın)
     recent = [g for v in past[-6:] for g in v.get('gags', [])]
