@@ -4941,6 +4941,22 @@
       ],
       "room": "xmas",
       "seed": 267195
+    },
+    {
+      "id": "-vtxnvhMoIc",
+      "date": "2026-12-01 18:49",
+      "kind": "short",
+      "title": "Rate Pepper's Day 1-10 😂 Eraser & Lampshade",
+      "privacy": "public",
+      "format": "day",
+      "cast": "pepper",
+      "gags": [
+        "eraser",
+        "lampshade",
+        "laptop"
+      ],
+      "room": "arcade",
+      "seed": 286908
     }
   ]
 }
