@@ -4925,6 +4925,22 @@
           "luna"
         ]
       ]
+    },
+    {
+      "id": "1jAIDLhOEuM",
+      "date": "2026-12-01 17:50",
+      "kind": "short",
+      "title": "Kiki at Christmas 🎄 Me At 8 AM vs Me At 3 AM (Dumpling & Licorice)",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "kiki",
+      "gags": [
+        "dumpling",
+        "licorice",
+        "sunflower"
+      ],
+      "room": "xmas",
+      "seed": 267195
     }
   ]
 }
