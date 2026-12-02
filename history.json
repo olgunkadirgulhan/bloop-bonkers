@@ -4973,6 +4973,21 @@
       ],
       "room": "xmas",
       "seed": 985270
+    },
+    {
+      "id": "YxMKIEBtDmc",
+      "date": "2026-12-02 18:49",
+      "kind": "short",
+      "title": "8 AM Me vs 3 AM Me (Football & Cupcake) 💀",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "nova",
+      "gags": [
+        "football",
+        "cupcake"
+      ],
+      "room": "bedroom",
+      "seed": 472831
     }
   ]
 }
