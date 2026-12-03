@@ -5004,6 +5004,74 @@
       ],
       "room": "library",
       "seed": 289955
+    },
+    {
+      "id": "MIph1XfKKG0",
+      "date": "2026-12-03 18:50",
+      "kind": "episode",
+      "title": "Garage Chaos: Boss Watching vs Boss Not Watching (14 Situations) 🏠 | Bloop Bonkers Ep 35",
+      "privacy": "public",
+      "format": "boss",
+      "kurgu": "room",
+      "theme": "garage",
+      "items": [
+        [
+          "cactus",
+          "grumbo"
+        ],
+        [
+          "piano",
+          "ziggy"
+        ],
+        [
+          "kiwi",
+          "chonk"
+        ],
+        [
+          "jellybean",
+          "vex"
+        ],
+        [
+          "lime",
+          "zip"
+        ],
+        [
+          "tape",
+          "boris"
+        ],
+        [
+          "cucumber",
+          "pepper"
+        ],
+        [
+          "candycane",
+          "jojo"
+        ],
+        [
+          "ramen",
+          "kiki"
+        ],
+        [
+          "hotdog",
+          "tango"
+        ],
+        [
+          "milkshake",
+          "mimi"
+        ],
+        [
+          "peach",
+          "nova"
+        ],
+        [
+          "basket",
+          "pip"
+        ],
+        [
+          "sausage",
+          "rex"
+        ]
+      ]
     }
   ]
 }
