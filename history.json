@@ -5072,6 +5072,22 @@
           "rex"
         ]
       ]
+    },
+    {
+      "id": "vCcXC6Jr9nE",
+      "date": "2026-12-03 19:49",
+      "kind": "short",
+      "title": "Christmas: Me At 8 AM vs Me At 3 AM 🎅 Sock & Milkshake",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "kiki",
+      "gags": [
+        "sock",
+        "milkshake",
+        "paintroller"
+      ],
+      "room": "xmas",
+      "seed": 57146
     }
   ]
 }
