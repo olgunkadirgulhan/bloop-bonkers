@@ -4988,6 +4988,22 @@
       ],
       "room": "bedroom",
       "seed": 472831
+    },
+    {
+      "id": "bkWf7ch86Mo",
+      "date": "2026-12-03 17:50",
+      "kind": "short",
+      "title": "Normal vs Psychopath 😂 Nap & Popsicle",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "fizz",
+      "gags": [
+        "nap",
+        "popsicle",
+        "eraser"
+      ],
+      "room": "library",
+      "seed": 289955
     }
   ]
 }
