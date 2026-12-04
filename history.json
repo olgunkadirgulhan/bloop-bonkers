@@ -5105,6 +5105,21 @@
       "room": "library",
       "seed": 907054,
       "part2_of": "Fd0Lz0HMsCo"
+    },
+    {
+      "id": "-8iKhrRJOSY",
+      "date": "2026-12-04 18:49",
+      "kind": "short",
+      "title": "Normal People vs Psychopaths (Tape & Spoon) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "fizz",
+      "gags": [
+        "tape",
+        "spoon"
+      ],
+      "room": "hotel",
+      "seed": 835997
     }
   ]
 }
