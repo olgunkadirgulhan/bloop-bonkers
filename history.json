@@ -5088,6 +5088,23 @@
       ],
       "room": "xmas",
       "seed": 57146
+    },
+    {
+      "id": "IntW1SAzjfo",
+      "date": "2026-12-04 17:50",
+      "kind": "short",
+      "title": "Part 2: Normal vs Psychopath 😂 Ketchup & Popcorn",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "vex",
+      "gags": [
+        "ketchup",
+        "popcorn",
+        "toothpaste"
+      ],
+      "room": "library",
+      "seed": 907054,
+      "part2_of": "Fd0Lz0HMsCo"
     }
   ]
 }
