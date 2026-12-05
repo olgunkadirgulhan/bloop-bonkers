@@ -5120,6 +5120,22 @@
       ],
       "room": "hotel",
       "seed": 835997
+    },
+    {
+      "id": "NcT_UaJXv4Y",
+      "date": "2026-12-05 17:49",
+      "kind": "short",
+      "title": "Part 2: Chonk: Normal vs Psycho (Coffee & Pizza) 😂",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "pip",
+      "gags": [
+        "coffee",
+        "pizza"
+      ],
+      "room": "xmas",
+      "seed": 622274,
+      "part2_of": "qkAS4YZ1_wo"
     }
   ]
 }
