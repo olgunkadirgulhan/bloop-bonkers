@@ -5136,6 +5136,22 @@
       "room": "xmas",
       "seed": 622274,
       "part2_of": "qkAS4YZ1_wo"
+    },
+    {
+      "id": "qjb6de2biLg",
+      "date": "2026-12-05 18:50",
+      "kind": "short",
+      "title": "8 Hours of Sleep vs 2 Hours of Sleep 😴 Dumbbell & Meatballs",
+      "privacy": "public",
+      "format": "sleepy",
+      "cast": "fizz",
+      "gags": [
+        "dumbbell",
+        "meatball",
+        "coconut"
+      ],
+      "room": "spaceship",
+      "seed": 299362
     }
   ]
 }
