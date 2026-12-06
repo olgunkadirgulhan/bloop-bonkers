@@ -5152,6 +5152,22 @@
       ],
       "room": "spaceship",
       "seed": 299362
+    },
+    {
+      "id": "mr_er8onX6U",
+      "date": "2026-12-06 17:49",
+      "kind": "short",
+      "title": "POV: You Are Mimi for a Day 🤪 (Camera & Garlic Bread)",
+      "privacy": "public",
+      "format": "day",
+      "cast": "mimi",
+      "gags": [
+        "camera",
+        "garlicbread",
+        "selfiestick"
+      ],
+      "room": "xmas",
+      "seed": 392545
     }
   ]
 }
