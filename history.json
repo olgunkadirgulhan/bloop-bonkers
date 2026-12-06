@@ -5168,6 +5168,21 @@
       ],
       "room": "xmas",
       "seed": 392545
+    },
+    {
+      "id": "yj7JJISTP-0",
+      "date": "2026-12-06 18:49",
+      "kind": "short",
+      "title": "Day 1 of My Diet vs Day 3 😂 Baguette & Water Bottle",
+      "privacy": "public",
+      "format": "diet",
+      "cast": "grumbo",
+      "gags": [
+        "baguette",
+        "waterbottle"
+      ],
+      "room": "studio",
+      "seed": 914856
     }
   ]
 }
