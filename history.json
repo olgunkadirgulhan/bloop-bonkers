@@ -5199,6 +5199,24 @@
       ],
       "room": "gym",
       "seed": 289111
+    },
+    {
+      "id": "jXxDgmtHk7g",
+      "date": "2026-12-07 18:50",
+      "kind": "short",
+      "title": "Part 2: NORMAL vs PSYCHO: Phone & Bowling Ball Edition 🤪",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "fizz",
+      "gags": [
+        "phone",
+        "bowling",
+        "cowbell",
+        "bread"
+      ],
+      "room": "cafe",
+      "seed": 147626,
+      "part2_of": "DkSE33pueHw"
     }
   ]
 }
