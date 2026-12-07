@@ -5183,6 +5183,22 @@
       ],
       "room": "studio",
       "seed": 914856
+    },
+    {
+      "id": "hP1q6pIoGvw",
+      "date": "2026-12-07 17:48",
+      "kind": "short",
+      "title": "Tango's Worst Day Ever 😂 (Plant & Spring Roll)",
+      "privacy": "public",
+      "format": "day",
+      "cast": "tango",
+      "gags": [
+        "plant",
+        "springroll",
+        "cookiejar"
+      ],
+      "room": "gym",
+      "seed": 289111
     }
   ]
 }
