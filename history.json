@@ -5217,6 +5217,74 @@
       "room": "cafe",
       "seed": 147626,
       "part2_of": "DkSE33pueHw"
+    },
+    {
+      "id": "CRKTreaytt0",
+      "date": "2026-12-08 05:44",
+      "kind": "episode",
+      "title": "Normal vs Psychopath: 14 Situations 🤪 | Bloop Bonkers Ep 36",
+      "privacy": "public",
+      "format": "psycho",
+      "kurgu": "situations",
+      "theme": null,
+      "items": [
+        [
+          "licorice",
+          "kiki"
+        ],
+        [
+          "bottleflip",
+          "nova"
+        ],
+        [
+          "waffle",
+          "duke"
+        ],
+        [
+          "phonecall",
+          "pepper"
+        ],
+        [
+          "bacon",
+          "pip"
+        ],
+        [
+          "shoelace",
+          "zip"
+        ],
+        [
+          "scratch",
+          "vex"
+        ],
+        [
+          "caramelapple",
+          "bloop"
+        ],
+        [
+          "icedtea",
+          "grumbo"
+        ],
+        [
+          "cards",
+          "ziggy"
+        ],
+        [
+          "springroll",
+          "chonk"
+        ],
+        [
+          "boba",
+          "tango"
+        ],
+        [
+          "kebab",
+          "mimi"
+        ],
+        [
+          "omelet",
+          "rex"
+        ]
+      ]
     }
   ]
 }
