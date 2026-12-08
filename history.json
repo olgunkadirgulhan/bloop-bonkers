@@ -5301,6 +5301,22 @@
       "room": "bedroom",
       "seed": 581487,
       "part2_of": "QbrHw6GYkAg"
+    },
+    {
+      "id": "Qg0tnHrFAic",
+      "date": "2026-12-08 18:49",
+      "kind": "short",
+      "title": "Bloop vs Everyday Life 😂 Scarf & Backpack",
+      "privacy": "public",
+      "format": "day",
+      "cast": "bloop",
+      "gags": [
+        "scarf",
+        "backpack",
+        "frisbee"
+      ],
+      "room": "xmas",
+      "seed": 223901
     }
   ]
 }
