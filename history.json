@@ -5317,6 +5317,22 @@
       ],
       "room": "xmas",
       "seed": 223901
+    },
+    {
+      "id": "Q5idkAItzI0",
+      "date": "2026-12-09 17:49",
+      "kind": "short",
+      "title": "Fizz: Normal vs Psycho (Marshmallow & Ornament) 😂",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "fizz",
+      "gags": [
+        "marshmallow",
+        "ornament",
+        "carrot"
+      ],
+      "room": "office",
+      "seed": 63363
     }
   ]
 }
