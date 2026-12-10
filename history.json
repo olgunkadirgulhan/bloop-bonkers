@@ -5348,6 +5348,66 @@
       ],
       "room": "arcade",
       "seed": 809174
+    },
+    {
+      "id": "RnaoDf9r34w",
+      "date": "2026-12-10 06:44",
+      "kind": "episode",
+      "title": "Mimi vs Nova: Who Is More Psycho? Level 1 vs Level 100 ⚔️ | Bloop Bonkers Ep 37",
+      "privacy": "public",
+      "format": "level",
+      "kurgu": "battle",
+      "theme": null,
+      "items": [
+        [
+          "eggnog",
+          "mimi"
+        ],
+        [
+          "chocolate",
+          "nova"
+        ],
+        [
+          "cereal2",
+          "mimi"
+        ],
+        [
+          "cheesecake",
+          "nova"
+        ],
+        [
+          "chargercable",
+          "mimi"
+        ],
+        [
+          "nuggets",
+          "nova"
+        ],
+        [
+          "potato",
+          "mimi"
+        ],
+        [
+          "energydrink",
+          "nova"
+        ],
+        [
+          "wifi",
+          "mimi"
+        ],
+        [
+          "leftovers",
+          "nova"
+        ],
+        [
+          "granola",
+          "mimi"
+        ],
+        [
+          "gingerbread",
+          "nova"
+        ]
+      ]
     }
   ]
 }
