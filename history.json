@@ -5408,6 +5408,24 @@
           "nova"
         ]
       ]
+    },
+    {
+      "id": "W8j80VJBSP4",
+      "date": "2026-12-10 17:50",
+      "kind": "short",
+      "title": "Part 2: Normal vs Psychopath 😂 Cucumber & Milk",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "nova",
+      "gags": [
+        "cucumber",
+        "milk",
+        "ketchup",
+        "pickle"
+      ],
+      "room": "xmas",
+      "seed": 295005,
+      "part2_of": "RE01MDWzTF0"
     }
   ]
 }
