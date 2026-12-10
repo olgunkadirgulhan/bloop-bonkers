@@ -5426,6 +5426,22 @@
       "room": "xmas",
       "seed": 295005,
       "part2_of": "RE01MDWzTF0"
+    },
+    {
+      "id": "8ty8KqnE2w4",
+      "date": "2026-12-10 18:49",
+      "kind": "short",
+      "title": "Before Payday vs After Payday 💸 Bowling Ball & Stapler",
+      "privacy": "public",
+      "format": "payday",
+      "cast": "pepper",
+      "gags": [
+        "bowling",
+        "stapler",
+        "bubblewrap"
+      ],
+      "room": "cafe",
+      "seed": 602978
     }
   ]
 }
