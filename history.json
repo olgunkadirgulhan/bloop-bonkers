@@ -5442,6 +5442,22 @@
       ],
       "room": "cafe",
       "seed": 602978
+    },
+    {
+      "id": "QltqOP9k94U",
+      "date": "2026-12-11 17:50",
+      "kind": "short",
+      "title": "Duke: Normal vs Psycho (Guitar & Gummy Bears) 😂",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "duke",
+      "gags": [
+        "guitar",
+        "gummy",
+        "energy"
+      ],
+      "room": "garage",
+      "seed": 801936
     }
   ]
 }
