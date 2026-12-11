@@ -5458,6 +5458,22 @@
       ],
       "room": "garage",
       "seed": 801936
+    },
+    {
+      "id": "99z6I5W_s7E",
+      "date": "2026-12-11 18:50",
+      "kind": "short",
+      "title": "Ziggy at Christmas 🎄 Normal vs Psychopath (Mosquito & Party Hat)",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "ziggy",
+      "gags": [
+        "mosquito",
+        "partyhat",
+        "glowstick"
+      ],
+      "room": "xmas",
+      "seed": 51551
     }
   ]
 }
