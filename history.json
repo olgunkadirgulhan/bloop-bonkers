@@ -5542,6 +5542,23 @@
           "luna"
         ]
       ]
+    },
+    {
+      "id": "NrinZpJ98Fc",
+      "date": "2026-12-12 18:49",
+      "kind": "short",
+      "title": "Part 2: Nova: Normal vs Psycho (Bubble Gum & Ketchup) 😂",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "vex",
+      "gags": [
+        "gum",
+        "ketchup",
+        "pen"
+      ],
+      "room": "studio",
+      "seed": 633262,
+      "part2_of": "qGeYqA98bC4"
     }
   ]
 }
