@@ -5474,6 +5474,74 @@
       ],
       "room": "xmas",
       "seed": 51551
+    },
+    {
+      "id": "4HWJy5KsPTQ",
+      "date": "2026-12-12 08:45",
+      "kind": "episode",
+      "title": "In Public vs At Home: 14 Situations 🤪 | Bloop Bonkers Ep 38",
+      "privacy": "public",
+      "format": "public",
+      "kurgu": "situations",
+      "theme": null,
+      "items": [
+        [
+          "giftbox",
+          "duke"
+        ],
+        [
+          "slippers",
+          "boris"
+        ],
+        [
+          "yogurt",
+          "grumbo"
+        ],
+        [
+          "vacuum2",
+          "fizz"
+        ],
+        [
+          "curry",
+          "gus"
+        ],
+        [
+          "snowman",
+          "zip"
+        ],
+        [
+          "ornament",
+          "jojo"
+        ],
+        [
+          "pudding",
+          "pepper"
+        ],
+        [
+          "lemonade",
+          "chonk"
+        ],
+        [
+          "hoodie",
+          "ziggy"
+        ],
+        [
+          "macaron",
+          "vex"
+        ],
+        [
+          "brownie",
+          "bloop"
+        ],
+        [
+          "selfiestick",
+          "nova"
+        ],
+        [
+          "airfryer",
+          "luna"
+        ]
+      ]
     }
   ]
 }
