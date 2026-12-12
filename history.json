@@ -5559,6 +5559,22 @@
       "room": "studio",
       "seed": 633262,
       "part2_of": "qGeYqA98bC4"
+    },
+    {
+      "id": "L8wvW8oTxao",
+      "date": "2026-12-12 20:50",
+      "kind": "short",
+      "title": "Me After 8 Hours vs 2 Hours of Sleep (Banana & Headphones) 💀",
+      "privacy": "public",
+      "format": "sleepy",
+      "cast": "mimi",
+      "gags": [
+        "banana",
+        "headset",
+        "pinwheel"
+      ],
+      "room": "spaceship",
+      "seed": 413906
     }
   ]
 }
