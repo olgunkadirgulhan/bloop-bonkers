@@ -17,8 +17,8 @@ HISTORY = HERE / 'history.json'
 PLAYLISTS = HERE / 'playlists.json'
 
 TITLES = {
-    'psycho': ['Normal vs Psychopath 😂 {g}', 'NORMAL vs PSYCHO: {g} Edition 🤪', 'Normal People vs Psychopaths ({g}) 💀',
-               '{c}: Normal vs Psycho ({g}) 😂'],
+    # 2026-12-12: '{c}: Normal vs Psycho' (isim önde) son 30g medyan ~2K, isimsiz 4.2-5.6K → çıkarıldı
+    'psycho': ['Normal vs Psychopath 😂 {g}', 'NORMAL vs PSYCHO: {g} Edition 🤪', 'Normal People vs Psychopaths ({g}) 💀'],
     # 2026-10-12 YouTube arama önerileri: "normal vs psychopath food / eating" (yemek durumlarında kullanılır)
     'psycho_food': ['Normal vs Psychopath: Food Edition 🍕 {g}', 'Normal vs Psychopath Eating {g} 😂',
                     'How Psychopaths Eat {g} 💀 Normal vs Psychopath'],
@@ -129,7 +129,8 @@ def pick_plan(hist, rnd, perf=({}, {})):
     # psycho ve level, aynısı 2 kez üst üste olmaz; her 5 videoda bir diğer formatlardan biri (çeşitlilik).
     # 2026-11-30 (tüm videolar): psycho ortanca 6.6K, clock (8 AM vs 3 AM) 3.7K, level 1.1K → psycho 6 : clock 3 : level 1;
     # aynı format 3. kez üst üste gelmez.
-    opts = {'psycho': 6.0, 'clock': 3.0, 'level': 1.0, 'day': 1.5,
+    # 2026-12-12 (son 30g): psycho 4.2-5.6K, clock 1.2K, level 687, day 296 → psycho daha da öne
+    opts = {'psycho': 8.0, 'clock': 1.5, 'level': 0.3, 'day': 0.5,
             # 2026-11-30 yeni formatlar: keşif payı 1; ≥3 videodan sonra kendi izlenmesine göre 0.3-4
             'payday': 1.0, 'monday': 1.0, 'diet': 1.0, 'sleepy': 1.0}
     if fperf:
@@ -215,7 +216,8 @@ def metadata(plan, hist, rnd):
         A_, B_ = (' '.join(w if w in ('AM', 'PM', 'NOT') else w.capitalize() for w in x.split()) for x in bloop.FORMATS[plan['format']][:2])
         opts = [f'{A_} vs {B_}: Halloween Edition 🎃 ({g})', f'Halloween: {A_} vs {B_} 👻 {g}',
                 f'{c} on Halloween 🎃 {A_} vs {B_} ({g})']
-    if plan['format'] != 'day' and plan.get('room') == 'xmas':
+    # 2026-12-12: Christmas başlıkları medyan 402 (kanal ~2K) → yılbaşı odası görselde kalır, başlığa girmez
+    if False and plan['format'] != 'day' and plan.get('room') == 'xmas':
         A_, B_ = (' '.join(w if w in ('AM', 'PM', 'NOT') else w.capitalize() for w in x.split()) for x in bloop.FORMATS[plan['format']][:2])
         opts = [f'{A_} vs {B_}: Christmas Edition 🎄 ({g})', f'Christmas: {A_} vs {B_} 🎅 {g}',
                 f'{c} at Christmas 🎄 {A_} vs {B_} ({g})']

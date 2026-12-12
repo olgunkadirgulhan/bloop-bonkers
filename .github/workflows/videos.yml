@@ -34,7 +34,7 @@ jobs:
       - id: g
         env:
           LOG_FILE: history.json
-          SLOTS: "17:00,18:00"   # 2026-11-30: günde 2 (az ama iyi; 3/gün video başı izlenmeyi böldü)
+          SLOTS: "18:00,20:00"   # 2026-12-12: 11-10..30 veri 17 UTC 2.0K, 18 UTC 3.4K, 20-21 UTC 4.5-5.3K → 18+20. 2026-11-30: günde 2 (az ama iyi; 3/gün video başı izlenmeyi böldü)
           # eski:   # 2026-11-14: 2-14 günlük veri 18 UTC 8.5K, 13 UTC 4.7K, 20:30 slotu 2.8K → 20:30 → 17:00 (Paw da 17-20 UTC en iyi); 12:00 GD Asya kalsın
         run: python3 .github/slot_guard.py
 
