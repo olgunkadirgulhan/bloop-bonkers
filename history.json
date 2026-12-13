@@ -5575,6 +5575,22 @@
       ],
       "room": "spaceship",
       "seed": 413906
+    },
+    {
+      "id": "Q6A1VZvAv7w",
+      "date": "2026-12-13 18:48",
+      "kind": "short",
+      "title": "Part 2: Normal vs Psychopath 😂 Soda & Metronome",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "luna",
+      "gags": [
+        "soda",
+        "metronome"
+      ],
+      "room": "xmas",
+      "seed": 755362,
+      "part2_of": "78gybeET0dU"
     }
   ]
 }
