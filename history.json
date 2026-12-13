@@ -5591,6 +5591,22 @@
       "room": "xmas",
       "seed": 755362,
       "part2_of": "78gybeET0dU"
+    },
+    {
+      "id": "4FSDOEejTfw",
+      "date": "2026-12-13 20:48",
+      "kind": "short",
+      "title": "Rate Boris's Day 1-10 😂 Phone Charger & Bow Tie",
+      "privacy": "public",
+      "format": "day",
+      "cast": "boris",
+      "gags": [
+        "chargercable",
+        "bowtie",
+        "orange"
+      ],
+      "room": "bathroom",
+      "seed": 556489
     }
   ]
 }
