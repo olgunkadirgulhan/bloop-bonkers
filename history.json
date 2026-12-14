@@ -5607,6 +5607,23 @@
       ],
       "room": "bathroom",
       "seed": 556489
+    },
+    {
+      "id": "P4MbtllMTV8",
+      "date": "2026-12-14 18:50",
+      "kind": "short",
+      "title": "Normal vs Psychopath 😂 Hot Dog & Bacon",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "bloop",
+      "gags": [
+        "hotdog",
+        "bacon",
+        "cheesecake",
+        "hatboxes"
+      ],
+      "room": "xmas",
+      "seed": 887235
     }
   ]
 }
