@@ -5624,6 +5624,22 @@
       ],
       "room": "xmas",
       "seed": 887235
+    },
+    {
+      "id": "qYgMferzKBk",
+      "date": "2026-12-14 20:49",
+      "kind": "short",
+      "title": "Normal People vs Psychopaths (Cookie & Peanut Butter) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "jojo",
+      "gags": [
+        "cookie",
+        "peanutbutter",
+        "bubblewrap"
+      ],
+      "room": "gym",
+      "seed": 81725
     }
   ]
 }
