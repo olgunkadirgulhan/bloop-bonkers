@@ -5640,6 +5640,66 @@
       ],
       "room": "gym",
       "seed": 81725
+    },
+    {
+      "id": "QS-GCDXKIxM",
+      "date": "2026-12-15 13:19",
+      "kind": "episode",
+      "title": "Kiki vs Jojo: Who Is More Psycho? Me At 8 Am vs Me At 3 Am ⚔️ | Bloop Bonkers Ep 39",
+      "privacy": "public",
+      "format": "clock",
+      "kurgu": "battle",
+      "theme": null,
+      "items": [
+        [
+          "sock2",
+          "kiki"
+        ],
+        [
+          "crepe",
+          "jojo"
+        ],
+        [
+          "peanut",
+          "kiki"
+        ],
+        [
+          "bowtie",
+          "jojo"
+        ],
+        [
+          "plum",
+          "kiki"
+        ],
+        [
+          "waterbottle",
+          "jojo"
+        ],
+        [
+          "apricot",
+          "kiki"
+        ],
+        [
+          "scarf",
+          "jojo"
+        ],
+        [
+          "tortilla",
+          "kiki"
+        ],
+        [
+          "tiara",
+          "jojo"
+        ],
+        [
+          "onion",
+          "kiki"
+        ],
+        [
+          "cracker",
+          "jojo"
+        ]
+      ]
     }
   ]
 }
