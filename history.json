@@ -5747,6 +5747,22 @@
       "seed": 865771,
       "series": "twin",
       "ep": 1
+    },
+    {
+      "id": "1UcdoBLz7vo",
+      "date": "2026-12-16 20:48",
+      "kind": "short",
+      "title": "A Totally Normal Day for Chonk... 💀 (Nap & Rubber Duck)",
+      "privacy": "public",
+      "format": "day",
+      "cast": "chonk",
+      "gags": [
+        "nap",
+        "duck",
+        "sunflower"
+      ],
+      "room": "office",
+      "seed": 226029
     }
   ]
 }
