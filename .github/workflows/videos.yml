@@ -81,7 +81,7 @@ jobs:
         run: |
           git config user.name "bloop-bot"
           git config user.email "bot@users.noreply.github.com"
-          python3 tools/push_state.py "video: $(date -u +%F-%H%M)" history.json
+          python3 tools/push_state.py "video: $(date -u +%F-%H%M)" history.json playlists.json
       - name: İlk yorum (hemen)
         if: always()
         env:

@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bloop  # noqa: E402
+import series  # noqa: E402
 
 HISTORY = HERE / 'history.json'
 PLAYLISTS = HERE / 'playlists.json'
@@ -41,7 +42,7 @@ FOOD = {'cookie', 'icecream', 'ketchup', 'cake', 'soda', 'coffee', 'popcorn', 's
 TITLES['see'] = ['What They See vs What I See 😂 {g}', 'What Others See vs What I See ({g}) 💀',
                  '{c}: What They See vs What I See 🤪 ({g})', 'What They See vs Reality 😂 {g}']
 TITLES['day'] = ["{c}'s Worst Day Ever 😂 ({g})", 'A Totally Normal Day for {c}... 💀 ({g})', '{c} vs Everyday Life 😂 {g}',
-                 'POV: You Are {c} for a Day 🤪 ({g})', "Rate {c}'s Day 1-10 😂 {g}", "{c}'s Chaotic Day: {g} 💀"]
+                 'POV: You Are {c} for a Day 🤪 ({g})', "{c}'s Chaotic Day: {g} 💀"]
 TAGS = {'payday': 'payday', 'monday': 'mondayvsfriday', 'diet': 'diet', 'sleepy': 'nosleep', 'day': 'dayinthelife', 'see': 'whattheyseevswhatisee', 'psycho': 'normalvspsycho', 'level': 'level1vslevel100', 'expect': 'expectationvsreality',
         'boss': 'bosswatching', 'public': 'inpublicvsathome', 'clock': '3am'}
 
@@ -130,12 +131,12 @@ def pick_plan(hist, rnd, perf=({}, {})):
     # 2026-11-30 (tüm videolar): psycho ortanca 6.6K, clock (8 AM vs 3 AM) 3.7K, level 1.1K → psycho 6 : clock 3 : level 1;
     # aynı format 3. kez üst üste gelmez.
     # 2026-12-12 (son 30g): psycho 4.2-5.6K, clock 1.2K, level 687, day 296 → psycho daha da öne
-    opts = {'psycho': 8.0, 'clock': 1.5, 'level': 0.3, 'day': 0.5,
+    opts = {'psycho': 8.0, 'clock': 1.5, 'day': 0.5,   # 2026-12-16: level (son 30g medyan 663, n16) ve payday (347) çıkarıldı
             # 2026-11-30 yeni formatlar: keşif payı 1; ≥3 videodan sonra kendi izlenmesine göre 0.3-4
-            'payday': 1.0, 'monday': 1.0, 'diet': 1.0, 'sleepy': 1.0}
+            'monday': 1.0, 'diet': 1.0, 'sleepy': 1.0}
     if fperf:
         top = fperf.get('psycho') or max(fperf.values())
-        for k in ('day', 'payday', 'monday', 'diet', 'sleepy'):
+        for k in ('day', 'monday', 'diet', 'sleepy'):
             if sum(1 for v in hist['videos'] if v.get('format') == k) >= 3 and k in fperf:
                 opts[k] = max(0.3, min(4.0, 6.0 * fperf[k] / top))
     if 'diet' in opts and len(last) and last[-1] == 'diet': opts.pop('diet')
@@ -251,6 +252,7 @@ def part2(hist, rnd, plan):
     med = statistics.median(_VIEWS.values())
     done = {v.get('part2_of') for v in hist['videos']}
     hits = sorted((v for v in hist['videos'] if v.get('id') in _VIEWS and _VIEWS[v['id']] >= 3 * med and v['id'] not in done
+                   and v.get('format') not in ('level', 'payday')
                    and v.get('kind', 'short') == 'short' and len(v.get('gags', [])) >= 2 and 'Part 2' not in v.get('title', '')
                    and all(g in bloop.GAGS for g in v['gags'][:2])), key=lambda v: -_VIEWS[v['id']])
     if not hits:
@@ -268,9 +270,17 @@ def main():
     perf = performance(hist)
     if perf[0]:
         print('format ortalama izlenme:', {k: round(v) for k, v in perf[0].items()}, flush=True)
-    plan = pick_plan(hist, rnd, perf)
-    p2 = part2(hist, rnd, plan)
-    title, desc, tags = metadata(plan, hist, rnd)
+    # 2026-12-16 dizi testi: yarısı dizi bölümü, yarısı eski format (series.py)
+    nxt = series.due(hist, datetime.now(timezone.utc))
+    if '--series' in sys.argv:   # örnek: --series onebed:1 (yalnız --no-upload ile)
+        sid, ep = sys.argv[sys.argv.index('--series') + 1].split(':'); nxt = (series.get(sid), int(ep)); no_upload = True
+    if nxt:
+        plan, p2 = series.make_plan(*nxt, rnd), None
+        title, desc, tags = series.metadata(plan, hist)
+    else:
+        plan = pick_plan(hist, rnd, perf)
+        p2 = part2(hist, rnd, plan)
+        title, desc, tags = metadata(plan, hist, rnd)
     if p2:
         title = p2
     vid_key = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
@@ -288,7 +298,12 @@ def main():
     vid = upload.upload(mp4, title, desc, tags, privacy, category='23')
     print(f'yüklendi: https://youtube.com/shorts/{vid} ({privacy})')
     pl = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
-    if plan['format'] in pl:
+    if nxt:
+        try:
+            upload.add_to_playlist(series.playlist(nxt[0], pl, upload), vid)
+        except Exception as e: print('dizi playlist:', e)
+        PLAYLISTS.write_text(json.dumps(pl, indent=2, ensure_ascii=False) + '\n')
+    elif plan['format'] in pl:
         try: upload.add_to_playlist(pl[plan['format']], vid)
         except Exception as e: print('playlist:', e)
     hist['videos'].append(dict(id=vid, date=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M'), kind='short',
