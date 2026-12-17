@@ -5763,6 +5763,23 @@
       ],
       "room": "office",
       "seed": 226029
+    },
+    {
+      "id": "-wUklrv4iXc",
+      "date": "2026-12-17 18:39",
+      "kind": "short",
+      "title": "Jojo's Chaotic Day: Darts & Snowball 💀",
+      "privacy": "public",
+      "format": "day",
+      "cast": "jojo",
+      "gags": [
+        "darts",
+        "snowball",
+        "chargercable",
+        "basketball"
+      ],
+      "room": "garage",
+      "seed": 380922
     }
   ]
 }
