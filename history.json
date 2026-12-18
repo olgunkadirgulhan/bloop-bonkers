@@ -5814,6 +5814,22 @@
       "seed": 352769,
       "series": "twin",
       "ep": 3
+    },
+    {
+      "id": "OJY4kjGZlTM",
+      "date": "2026-12-18 20:49",
+      "kind": "short",
+      "title": "Duke's Chaotic Day: Stopwatch & Scarf 💀",
+      "privacy": "public",
+      "format": "day",
+      "cast": "duke",
+      "gags": [
+        "stopwatch",
+        "scarf",
+        "eggnog"
+      ],
+      "room": "xmas",
+      "seed": 51569
     }
   ]
 }
