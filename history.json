@@ -5830,6 +5830,66 @@
       ],
       "room": "xmas",
       "seed": 51569
+    },
+    {
+      "id": "UkxHlip1izE",
+      "date": "2026-12-18 21:08",
+      "kind": "episode",
+      "title": "Top 12 Most Psycho Moves, Ranked 🏆 Boss Watching vs Boss Not Watching | Christmas Special",
+      "privacy": "public",
+      "format": "boss",
+      "kurgu": "ranked",
+      "theme": null,
+      "items": [
+        [
+          "goggles",
+          "boris"
+        ],
+        [
+          "chess",
+          "tango"
+        ],
+        [
+          "fridge",
+          "ziggy"
+        ],
+        [
+          "sweatband",
+          "rex"
+        ],
+        [
+          "doorbell",
+          "nova"
+        ],
+        [
+          "earmuffs",
+          "pip"
+        ],
+        [
+          "bread",
+          "bloop"
+        ],
+        [
+          "rainboots",
+          "vex"
+        ],
+        [
+          "olive",
+          "pepper"
+        ],
+        [
+          "microwave",
+          "jojo"
+        ],
+        [
+          "mitten",
+          "fizz"
+        ],
+        [
+          "laundry",
+          "grumbo"
+        ]
+      ]
     }
   ]
 }
