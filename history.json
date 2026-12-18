@@ -5797,6 +5797,23 @@
       "seed": 538126,
       "series": "twin",
       "ep": 2
+    },
+    {
+      "id": "_y7cHVbt-6c",
+      "date": "2026-12-18 18:23",
+      "kind": "short",
+      "title": "My Evil Twin Ate Everything 🥪 | My Evil Twin Ep 3",
+      "privacy": "public",
+      "cast": "bloop",
+      "format": "psycho",
+      "gags": [
+        "fridge",
+        "sandwich"
+      ],
+      "room": "living",
+      "seed": 352769,
+      "series": "twin",
+      "ep": 3
     }
   ]
 }
