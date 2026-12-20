@@ -5941,6 +5941,21 @@
       "seed": 874818,
       "series": "twin",
       "ep": 5
+    },
+    {
+      "id": "2LGvqjMHyTI",
+      "date": "2026-12-20 20:19",
+      "kind": "short",
+      "title": "Me at 8 AM vs 3 AM: Midnight Cereal & Mittens 🌙",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "vex",
+      "gags": [
+        "cereal2",
+        "mitten"
+      ],
+      "room": "xmas",
+      "seed": 611249
     }
   ]
 }
