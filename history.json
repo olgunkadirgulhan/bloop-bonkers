@@ -5924,6 +5924,23 @@
       "seed": 878258,
       "series": "twin",
       "ep": 4
+    },
+    {
+      "id": "xtKYP00jmaY",
+      "date": "2026-12-20 18:49",
+      "kind": "short",
+      "title": "Loser Moves Out ♟️ | My Evil Twin Ep 5",
+      "privacy": "public",
+      "cast": "bloop",
+      "format": "psycho",
+      "gags": [
+        "chess",
+        "tape"
+      ],
+      "room": "living",
+      "seed": 874818,
+      "series": "twin",
+      "ep": 5
     }
   ]
 }
