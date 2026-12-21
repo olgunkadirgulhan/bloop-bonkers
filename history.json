@@ -5972,6 +5972,23 @@
       ],
       "room": "gym",
       "seed": 635324
+    },
+    {
+      "id": "CrNM8ibQdHw",
+      "date": "2026-12-21 20:48",
+      "kind": "short",
+      "title": "He Hung Up on the Landlord 📞 | My Evil Twin Ep 6",
+      "privacy": "public",
+      "cast": "bloop",
+      "format": "psycho",
+      "gags": [
+        "phonecall",
+        "karaoke"
+      ],
+      "room": "living",
+      "seed": 889868,
+      "series": "twin",
+      "ep": 6
     }
   ]
 }
