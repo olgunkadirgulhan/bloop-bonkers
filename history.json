@@ -5989,6 +5989,74 @@
       "seed": 889868,
       "series": "twin",
       "ep": 6
+    },
+    {
+      "id": "ycwu6cYb74I",
+      "date": "2026-12-21 23:35",
+      "kind": "episode",
+      "title": "Christmas House Chaos: Normal vs Psychopath (14 Situations) 🏠 | Christmas Special",
+      "privacy": "public",
+      "format": "psycho",
+      "kurgu": "room",
+      "theme": "xmas",
+      "items": [
+        [
+          "lightswitch",
+          "rex"
+        ],
+        [
+          "trophy",
+          "chonk"
+        ],
+        [
+          "candle",
+          "vex"
+        ],
+        [
+          "fidget",
+          "tango"
+        ],
+        [
+          "darts",
+          "boris"
+        ],
+        [
+          "skate",
+          "luna"
+        ],
+        [
+          "karaoke",
+          "grumbo"
+        ],
+        [
+          "kite",
+          "nova"
+        ],
+        [
+          "dishes",
+          "pip"
+        ],
+        [
+          "papaya",
+          "gus"
+        ],
+        [
+          "beanie",
+          "kiki"
+        ],
+        [
+          "cowboyhat",
+          "pepper"
+        ],
+        [
+          "cinnamonroll",
+          "duke"
+        ],
+        [
+          "camera",
+          "fizz"
+        ]
+      ]
     }
   ]
 }
