@@ -5956,6 +5956,22 @@
       ],
       "room": "xmas",
       "seed": 611249
+    },
+    {
+      "id": "0ZGxl5nN_KQ",
+      "date": "2026-12-21 18:50",
+      "kind": "short",
+      "title": "Normal People vs Psychopaths (Guitar & Pie) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "fizz",
+      "gags": [
+        "guitar",
+        "pie",
+        "pear"
+      ],
+      "room": "gym",
+      "seed": 635324
     }
   ]
 }
