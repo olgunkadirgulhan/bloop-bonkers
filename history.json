@@ -6074,6 +6074,22 @@
       "seed": 862238,
       "series": "twin",
       "ep": 7
+    },
+    {
+      "id": "nbR1Yi46Xec",
+      "date": "2026-12-22 20:03",
+      "kind": "short",
+      "title": "Me at 8 AM vs Me at 3 AM 😂 Phone & Croissant",
+      "privacy": "public",
+      "format": "clock",
+      "cast": "tango",
+      "gags": [
+        "phone",
+        "croissant",
+        "lavalamp"
+      ],
+      "room": "kitchen",
+      "seed": 48888
     }
   ]
 }
