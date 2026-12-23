@@ -6090,6 +6090,21 @@
       ],
       "room": "kitchen",
       "seed": 48888
+    },
+    {
+      "id": "aBNFhTTw2Po",
+      "date": "2026-12-23 18:49",
+      "kind": "short",
+      "title": "NORMAL vs PSYCHO: Sandwich & Dandelion Edition 🤪",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "rex",
+      "gags": [
+        "sandwich",
+        "dandelion"
+      ],
+      "room": "xmas",
+      "seed": 321467
     }
   ]
 }
