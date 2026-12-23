@@ -6122,6 +6122,62 @@
       "seed": 866227,
       "series": "clone",
       "ep": 1
+    },
+    {
+      "id": "XtQASZPH6qs",
+      "date": "2026-12-23 21:57",
+      "kind": "episode",
+      "title": "Level 1 vs Level 100: Food Edition 🍕 (11 Situations) | Christmas Special",
+      "privacy": "public",
+      "format": "level",
+      "kurgu": "theme",
+      "theme": "food",
+      "items": [
+        [
+          "cookie",
+          "vex"
+        ],
+        [
+          "icecream",
+          "boris"
+        ],
+        [
+          "watermelon",
+          "tango"
+        ],
+        [
+          "cake",
+          "mimi"
+        ],
+        [
+          "ketchup",
+          "fizz"
+        ],
+        [
+          "egg",
+          "zip"
+        ],
+        [
+          "lemon",
+          "jojo"
+        ],
+        [
+          "cereal",
+          "gus"
+        ],
+        [
+          "pancake",
+          "kiki"
+        ],
+        [
+          "donut",
+          "rex"
+        ],
+        [
+          "soda",
+          "chonk"
+        ]
+      ]
     }
   ]
 }
