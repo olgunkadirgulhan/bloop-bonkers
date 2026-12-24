@@ -6195,6 +6195,21 @@
       "seed": 551258,
       "series": "clone",
       "ep": 2
+    },
+    {
+      "id": "L-_NHun7utM",
+      "date": "2026-12-24 20:50",
+      "kind": "short",
+      "title": "Me on Monday vs Me on Friday (Phone Call & Muffin) 💀",
+      "privacy": "public",
+      "format": "monday",
+      "cast": "zip",
+      "gags": [
+        "phonecall",
+        "muffin"
+      ],
+      "room": "cafe",
+      "seed": 982994
     }
   ]
 }
