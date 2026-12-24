@@ -6178,6 +6178,23 @@
           "chonk"
         ]
       ]
+    },
+    {
+      "id": "d-Gw519qXBM",
+      "date": "2026-12-24 18:50",
+      "kind": "short",
+      "title": "The Night Before the Interview 😴 | Mimi vs Her Clone Ep 2",
+      "privacy": "public",
+      "cast": "mimi",
+      "format": "psycho",
+      "gags": [
+        "nap",
+        "alarm"
+      ],
+      "room": "office",
+      "seed": 551258,
+      "series": "clone",
+      "ep": 2
     }
   ]
 }
