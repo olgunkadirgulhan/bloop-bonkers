@@ -6210,6 +6210,23 @@
       ],
       "room": "cafe",
       "seed": 982994
+    },
+    {
+      "id": "DpuHfH6Q8kQ",
+      "date": "2026-12-25 18:51",
+      "kind": "short",
+      "title": "Normal vs Psychopath 😂 Chips & Fish Bowl",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "jojo",
+      "gags": [
+        "chips",
+        "fishbowl",
+        "cracker",
+        "laptop"
+      ],
+      "room": "xmas",
+      "seed": 95666
     }
   ]
 }
