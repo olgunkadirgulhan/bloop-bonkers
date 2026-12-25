@@ -6244,6 +6244,74 @@
       "seed": 600847,
       "series": "clone",
       "ep": 3
+    },
+    {
+      "id": "TcZ7YKVU9WU",
+      "date": "2026-12-25 21:58",
+      "kind": "episode",
+      "title": "In Public vs At Home: 14 Situations 🎄 | Christmas Special",
+      "privacy": "public",
+      "format": "public",
+      "kurgu": "situations",
+      "theme": null,
+      "items": [
+        [
+          "guitar",
+          "luna"
+        ],
+        [
+          "taco",
+          "jojo"
+        ],
+        [
+          "gum",
+          "kiki"
+        ],
+        [
+          "bikehorn",
+          "rex"
+        ],
+        [
+          "paintroller",
+          "pip"
+        ],
+        [
+          "apple",
+          "mimi"
+        ],
+        [
+          "croissant",
+          "bloop"
+        ],
+        [
+          "metronome",
+          "chonk"
+        ],
+        [
+          "fig",
+          "boris"
+        ],
+        [
+          "grapes",
+          "fizz"
+        ],
+        [
+          "strawberry",
+          "tango"
+        ],
+        [
+          "squeakytoy",
+          "pepper"
+        ],
+        [
+          "sushi",
+          "zip"
+        ],
+        [
+          "kaleidoscope",
+          "gus"
+        ]
+      ]
     }
   ]
 }
