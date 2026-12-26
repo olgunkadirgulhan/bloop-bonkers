@@ -6329,6 +6329,23 @@
       "seed": 221345,
       "series": "clone",
       "ep": 4
+    },
+    {
+      "id": "ss9tI_MvjV8",
+      "date": "2026-12-26 20:49",
+      "kind": "short",
+      "title": "Part 2: Normal People vs Psychopaths (Pumpkin & Chocolate) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "pepper",
+      "gags": [
+        "pumpkin",
+        "chocolate",
+        "paperplane"
+      ],
+      "room": "xmas",
+      "seed": 820730,
+      "part2_of": "a2MJgT2p_Wk"
     }
   ]
 }
