@@ -6362,6 +6362,23 @@
       "room": "hotel",
       "seed": 224308,
       "part2_of": "5Lk28nIPRHA"
+    },
+    {
+      "id": "cy6m8dqnXzY",
+      "date": "2026-12-27 20:49",
+      "kind": "short",
+      "title": "The Boss Likes My Clone? 🌱 | Mimi vs Her Clone Ep 5",
+      "privacy": "public",
+      "cast": "mimi",
+      "format": "psycho",
+      "gags": [
+        "plant",
+        "microwave"
+      ],
+      "room": "office",
+      "seed": 207927,
+      "series": "clone",
+      "ep": 5
     }
   ]
 }
