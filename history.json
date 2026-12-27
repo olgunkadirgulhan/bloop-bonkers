@@ -6346,6 +6346,22 @@
       "room": "xmas",
       "seed": 820730,
       "part2_of": "a2MJgT2p_Wk"
+    },
+    {
+      "id": "ZhDE2kLRdt8",
+      "date": "2026-12-27 18:37",
+      "kind": "short",
+      "title": "Part 2: Chonk on Halloween 🎃 Normal vs Psychopath (Pumpkin & Calculator)",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "grumbo",
+      "gags": [
+        "pumpkin",
+        "calculator"
+      ],
+      "room": "hotel",
+      "seed": 224308,
+      "part2_of": "5Lk28nIPRHA"
     }
   ]
 }
