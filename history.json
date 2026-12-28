@@ -6379,6 +6379,23 @@
       "seed": 207927,
       "series": "clone",
       "ep": 5
+    },
+    {
+      "id": "NZzZA_wBMEs",
+      "date": "2026-12-28 18:50",
+      "kind": "short",
+      "title": "Lunch With the Boss 🍕 | Mimi vs Her Clone Ep 6",
+      "privacy": "public",
+      "cast": "mimi",
+      "format": "psycho",
+      "gags": [
+        "pizza",
+        "mosquito"
+      ],
+      "room": "office",
+      "seed": 141724,
+      "series": "clone",
+      "ep": 6
     }
   ]
 }
