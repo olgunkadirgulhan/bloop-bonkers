@@ -6411,6 +6411,66 @@
       ],
       "room": "spaceship",
       "seed": 300929
+    },
+    {
+      "id": "7qvfFsp5GDs",
+      "date": "2026-12-29 01:00",
+      "kind": "episode",
+      "title": "A Day With Bloop: Me At 8 Am vs Me At 3 Am (12 Moments) ☀️ | Bloop Bonkers Ep 44",
+      "privacy": "public",
+      "format": "clock",
+      "kurgu": "day",
+      "theme": null,
+      "items": [
+        [
+          "alarm",
+          "bloop"
+        ],
+        [
+          "coffee",
+          "bloop"
+        ],
+        [
+          "toothpaste",
+          "bloop"
+        ],
+        [
+          "phone",
+          "bloop"
+        ],
+        [
+          "pizza",
+          "bloop"
+        ],
+        [
+          "sandwich",
+          "bloop"
+        ],
+        [
+          "pen",
+          "bloop"
+        ],
+        [
+          "fan",
+          "bloop"
+        ],
+        [
+          "plant",
+          "bloop"
+        ],
+        [
+          "dumbbell",
+          "bloop"
+        ],
+        [
+          "spaghetti",
+          "bloop"
+        ],
+        [
+          "popcorn",
+          "bloop"
+        ]
+      ]
     }
   ]
 }
