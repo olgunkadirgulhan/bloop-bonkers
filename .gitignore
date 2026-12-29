@@ -7,3 +7,4 @@ secrets*.env
 .venv/
 social/
 !voices/**/*.wav
+film/

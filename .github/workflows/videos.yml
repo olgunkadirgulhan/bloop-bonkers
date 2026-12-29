@@ -10,6 +10,10 @@ on:
         description: Sadece render, yükleme yapma
         type: boolean
         default: false
+      film:
+        description: Film denemesi (örnek 01) - render eder, yüklemez
+        type: string
+        default: ''
       auto:
         description: Harici zamanlayıcı çağrısı - slot planına uy
         type: boolean
@@ -34,7 +38,7 @@ jobs:
       - id: g
         env:
           LOG_FILE: history.json
-          SLOTS: "18:00,20:00"   # 2026-12-12: 11-10..30 veri 17 UTC 2.0K, 18 UTC 3.4K, 20-21 UTC 4.5-5.3K → 18+20. 2026-11-30: günde 2 (az ama iyi; 3/gün video başı izlenmeyi böldü)
+          SLOTS: "17:00,20:00"   # 2026-12-12: 11-10..30 veri 17 UTC 2.0K, 18 UTC 3.4K, 20-21 UTC 4.5-5.3K → 18+20. 2026-11-30: günde 2 (az ama iyi; 3/gün video başı izlenmeyi böldü)
           # eski:   # 2026-11-14: 2-14 günlük veri 18 UTC 8.5K, 13 UTC 4.7K, 20:30 slotu 2.8K → 20:30 → 17:00 (Paw da 17-20 UTC en iyi); 12:00 GD Asya kalsın
         run: python3 .github/slot_guard.py
 
@@ -42,7 +46,7 @@ jobs:
     needs: guard
     if: always() && ((github.event_name != 'schedule' && !inputs.auto) || needs.guard.outputs.go == '1')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -50,6 +54,22 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Bugün film var mı
+        id: film
+        run: python films.py ${{ inputs.film != '' && '--zorla' || '' }}
+      - name: Film motoru (gizli depo, salt okunur)
+        if: steps.film.outputs.go == '1'
+        continue-on-error: true
+        uses: actions/checkout@v5
+        with:
+          repository: olgunkadirgulhan/kanal-film
+          ssh-key: ${{ secrets.FILM_KEY }}
+          path: film
+          persist-credentials: false
+      - name: Çizim tarayıcısı
+        if: steps.film.outputs.go == '1'
+        continue-on-error: true
+        run: cd film && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Run pipeline
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -57,7 +77,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY }}
-        run: python run.py ${{ inputs.no_upload && '--no-upload' || '' }}
+          FILM: ${{ inputs.film }}
+        run: python run.py ${{ inputs.no_upload && '--no-upload' || '' }} ${FILM:+--film "$FILM"}
       - name: Keep video for review
         if: always()
         uses: actions/upload-artifact@v5

@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bloop  # noqa: E402
+import films  # noqa: E402
 import series  # noqa: E402
 
 HISTORY = HERE / 'history.json'
@@ -264,9 +265,50 @@ def part2(hist, rnd, plan):
     return ('Part 2: ' + h['title'])[:100]
 
 
+def film_yayinla(hist, no_upload):
+    """Günün yeni filmi (films.py). True → bitti; False → eski düzenle devam (film yok ya da çizilemedi)."""
+    now = datetime.now(timezone.utc)
+    if '--film' in sys.argv:   # örnek: --film 01 (yükleme yapmaz)
+        f = films.DEPO / 'tarif' / films.KANAL / (sys.argv[sys.argv.index('--film') + 1] + '.json'); no_upload = True
+    else:
+        f = films.due(hist, now) if not ('--series' in sys.argv) else None
+    if not f:
+        return False
+    title, desc, tags = films.metadata(f)
+    out = HERE / 'output' / now.strftime('%Y%m%d-%H%M%S')
+    print(f'film: {f.stem} {title}', flush=True)
+    try:
+        mp4 = films.render(f, out)
+    except Exception as e:
+        if no_upload: raise
+        print('::warning::film çizilemedi, eski düzene dönüldü:', str(e)[:300]); return False
+    (out / 'meta.json').write_text(json.dumps(dict(film=f.stem, title=title, description=desc, tags=tags), indent=2))
+    if no_upload:
+        print('film ok (yükleme yok):', mp4); return True
+    import upload
+    if not upload.configured():
+        sys.exit('YouTube secrets yok')
+    print('kanal:', upload.check_channel())
+    privacy = os.environ.get('YT_PRIVACY') or 'private'
+    vid = upload.upload(str(mp4), title, desc, tags, privacy, category='23')
+    print(f'yüklendi: https://youtube.com/shorts/{vid} ({privacy})')
+    hist['videos'].append(dict(id=vid, date=datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M'), kind='short',
+                               title=title, privacy=privacy, film=f.stem))
+    HISTORY.write_text(json.dumps(hist, indent=2, ensure_ascii=False) + '\n')
+    import shutil
+    soc = HERE / 'social'; soc.mkdir(exist_ok=True); shutil.copy(mp4, soc / 'video.mp4')
+    et = ' '.join('#' + t for t in [*json.loads(f.read_text(encoding='utf-8'))['etiket'], 'animation', 'funny'])   # Instagram: en fazla 5
+    (soc / 'post.json').write_text(json.dumps({'channel': 'Bloop Bonkers', 'title': title, 'url': f'https://youtube.com/shorts/{vid}',
+                                               'tiktok': f'{title}\n\n{et}', 'instagram': f'{title}\n\nWhat should happen next? 👇\n\n{et}'},
+                                              ensure_ascii=False, indent=1), encoding='utf-8')
+    return True
+
+
 def main():
     no_upload = '--no-upload' in sys.argv
     hist = load(); rnd = random.Random()
+    if film_yayinla(hist, no_upload):
+        return
     perf = performance(hist)
     if perf[0]:
         print('format ortalama izlenme:', {k: round(v) for k, v in perf[0].items()}, flush=True)

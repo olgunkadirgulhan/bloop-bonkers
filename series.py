@@ -60,6 +60,7 @@ SERIES = [
 ]
 
 START = '2026-12-16'      # test günü 0
+SON = '2027-01-02'        # yarım kalan dizinin son bölümleri bu tarihe kadar çıkar (12-30'dan sonra film + dizi)
 END = '2026-12-30'        # bu günden sonra yeni dizi bölümü çıkmaz (sonuca göre karar: tools/series_report.py)
 
 
@@ -79,11 +80,11 @@ def due(hist, now):
     """Sıradaki dizi bölümü ya da None (None → eski format, kontrol grubu).
     Dizi/kontrol sırayla; gün değişince sıra da değişir → iki grup saatlere eşit dağılır."""
     today = now.strftime('%Y-%m-%d')
-    if not START <= today <= END:
+    if not START <= today <= SON:
         return None
     n = sum(1 for v in hist['videos'] if v.get('kind', 'short') == 'short' and v['date'].startswith(today))
     day = (now.date() - datetime.strptime(START, '%Y-%m-%d').date()).days
-    if (n + day) % 2:
+    if today < '2026-12-30' and (n + day) % 2:
         return None
     for s in SERIES:
         done = {v.get('ep') for v in hist['videos'] if v.get('series') == s['id']}
