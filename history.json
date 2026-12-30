@@ -6527,6 +6527,66 @@
       ],
       "room": "spaceship",
       "seed": 105648
+    },
+    {
+      "id": "ZheHC20WQiA",
+      "date": "2026-12-30 22:44",
+      "kind": "episode",
+      "title": "Nova vs Ziggy: Who Is More Psycho? Boss Watching vs Boss Not Watching ⚔️ | Bloop Bonkers Ep 45",
+      "privacy": "public",
+      "format": "boss",
+      "kurgu": "battle",
+      "theme": null,
+      "items": [
+        [
+          "soap",
+          "nova"
+        ],
+        [
+          "pickle",
+          "ziggy"
+        ],
+        [
+          "cheese",
+          "nova"
+        ],
+        [
+          "cupcake",
+          "ziggy"
+        ],
+        [
+          "drum",
+          "nova"
+        ],
+        [
+          "orange",
+          "ziggy"
+        ],
+        [
+          "lavalamp",
+          "nova"
+        ],
+        [
+          "cocoa",
+          "ziggy"
+        ],
+        [
+          "carrot",
+          "nova"
+        ],
+        [
+          "typewriter",
+          "ziggy"
+        ],
+        [
+          "cookiejar",
+          "nova"
+        ],
+        [
+          "calculator",
+          "ziggy"
+        ]
+      ]
     }
   ]
 }
