@@ -6512,6 +6512,21 @@
       "title": "The Last Pizza Slice Escapes 🍕",
       "privacy": "public",
       "film": "01"
+    },
+    {
+      "id": "jSCNsYVIGXI",
+      "date": "2026-12-30 20:26",
+      "kind": "short",
+      "title": "Normal People vs Psychopaths (Spring Roll & Fish Bowl) 💀",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "rex",
+      "gags": [
+        "springroll",
+        "fishbowl"
+      ],
+      "room": "spaceship",
+      "seed": 105648
     }
   ]
 }
