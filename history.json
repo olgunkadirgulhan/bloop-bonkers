@@ -6595,6 +6595,22 @@
       "title": "My Phone Alarm Followed Me to the Moon ⏰",
       "privacy": "public",
       "film": "02"
+    },
+    {
+      "id": "M9aasuCSgLs",
+      "date": "2026-12-31 20:42",
+      "kind": "short",
+      "title": "Grumbo's Chaotic Day: Mosquito & Mint 💀",
+      "privacy": "public",
+      "format": "day",
+      "cast": "grumbo",
+      "gags": [
+        "mosquito",
+        "mint",
+        "dice"
+      ],
+      "room": "bathroom",
+      "seed": 882430
     }
   ]
 }
