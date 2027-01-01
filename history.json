@@ -6635,6 +6635,66 @@
       ],
       "room": "gym",
       "seed": 117592
+    },
+    {
+      "id": "3-_GClLfKic",
+      "date": "2027-01-01 22:47",
+      "kind": "episode",
+      "title": "Top 12 Most Psycho Moves, Ranked 🏆 Normal vs Psychopath | Bloop Bonkers Ep 46",
+      "privacy": "public",
+      "format": "psycho",
+      "kurgu": "ranked",
+      "theme": null,
+      "items": [
+        [
+          "whistle",
+          "tango"
+        ],
+        [
+          "bubblewrap",
+          "vex"
+        ],
+        [
+          "prism",
+          "rex"
+        ],
+        [
+          "sponge",
+          "bloop"
+        ],
+        [
+          "clickpen",
+          "pip"
+        ],
+        [
+          "glowstick",
+          "mimi"
+        ],
+        [
+          "bubblewand",
+          "ziggy"
+        ],
+        [
+          "fishbowl",
+          "gus"
+        ],
+        [
+          "crayon",
+          "boris"
+        ],
+        [
+          "pretzel",
+          "grumbo"
+        ],
+        [
+          "spintop",
+          "chonk"
+        ],
+        [
+          "pinata",
+          "jojo"
+        ]
+      ]
     }
   ]
 }
