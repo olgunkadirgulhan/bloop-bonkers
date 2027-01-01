@@ -44,6 +44,21 @@ def main():
                                metrics='views,estimatedMinutesWatched').execute()
         for t, v, m in r.get('rows', []): print(f'tür {t}: {int(v)} izlenme, {m / 60:.1f} saat')
         return
+    if ids == ['hook']:                                 # son 90 Short: kalan (engagedViews/views) + izlenen % + ilk saniyelerde elde tutma
+        S = [v for v in hist['videos'] if v.get('kind', 'short') == 'short' and v.get('privacy') == 'public'][-90:]
+        R = {}
+        for k in range(0, len(S), 45):
+            r = ya.reports().query(ids='channel==MINE', startDate=start, endDate=end, dimensions='video', maxResults=200, sort='-views',
+                                   filters='video==' + ','.join(v['id'] for v in S[k:k + 45]), metrics='views,engagedViews,averageViewPercentage,averageViewDuration').execute()
+            R.update({x[0]: x[1:] for x in r.get('rows', [])})
+        for v in S:
+            if v['id'] not in R: continue
+            vw, en, pc, du = R[v['id']]; c = []
+            if vw >= 300:
+                try: c = ya.reports().query(ids='channel==MINE', startDate=start, endDate=end, filters=f"video=={v['id']}", dimensions='elapsedVideoTimeRatio', metrics='audienceWatchRatio').execute().get('rows') or []
+                except Exception as e: print('elde tutma okunamadı', str(e)[:80])
+            print('HOOK', json.dumps(dict(id=v['id'], date=v['date'], t=v['title'], f=v.get('format'), film=v.get('film'), ser=v.get('series'), ep=v.get('ep'), gags=(v.get('gags') or [])[:2], v=vw, e=en, p=pc, d=du, c=[round(x[1], 2) for x in c[::4]]), ensure_ascii=False))
+        return
     print(f'{"video":<12} {"izlenme":>8} {"ort. süre":>9} {"izlenen %":>9}  saat   başlık')
     for vid in ids:
         r = ya.reports().query(ids='channel==MINE', startDate=start, endDate=end, filters=f'video=={vid}',
