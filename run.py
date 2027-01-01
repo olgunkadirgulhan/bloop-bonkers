@@ -325,6 +325,7 @@ def main():
         title, desc, tags = metadata(plan, hist, rnd)
     if p2:
         title = p2
+    if not nxt: plan['cold'] = 1   # 2027-01-01: açılışta vurucu an (ölçüm için kayda geçer)
     vid_key = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
     print(f'plan: {plan}\ntitle: {title}', flush=True)
     out = HERE / 'output' / vid_key

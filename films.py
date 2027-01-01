@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DEPO = HERE / 'film'
-START = '2026-12-30'
+START = '2027-12-31'   # 2027-01-01 DURDURULDU: ilk 4 gün 118, 57, 13 izlenme (%38 izlenen) ↔ aynı günlerde eski format ~1.080. Geri açmak: 2026-12-30
 KANAL = 'bloop'
 FOOTER = 'Make your own animated video: https://fennecvideo.com/ (our tool)'
 TAGS = ['bloop bonkers', 'funny animation', 'comedy cartoon', '3d animation', 'animated short']

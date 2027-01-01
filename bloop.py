@@ -4390,6 +4390,18 @@ def outro_panel(v, gt):
     return img
 
 
+def cold():
+    """2027-01-01 (Analytics: gösterilenlerin ~yarısı ilk anda kaydırıyor): açılış = videonun sonraki bir durumunun en çılgın anı,
+    sesiyle. Döner: (durum anahtarı, o anın başlangıç saniyesi). Dizide None (kendi açılış cümlesi var)."""
+    if SER or not PLAN.get('cold', 1): return None
+    best = None
+    for key in PLAN['gags'][1:]:   # ilk durum olmasın: hemen ardından tekrar ederdi
+        ts = [ev[0] for ev in GAGS[key]['P'] if ev[1] in LOUD_EV and 0.5 < ev[0] < NDUR]
+        if ts: best = (key, ts[-1])
+    if best is None: best = (PLAN['gags'][-1], NDUR * 0.6)
+    return best[0], max(0.0, min(best[1] - 0.35, NDUR - INTRO))
+
+
 def render_day(i):
     """Tek ekran: üstte saat kartı + durum adı, ortada tek büyük panel, altta kaos ölçeri."""
     T = i / FPS
@@ -4403,9 +4415,13 @@ def render_day(i):
     frame.paste = big
     end = INTRO + DAYSEG * n
     if T < INTRO:
-        img = bg(gags[0]['wall'], 'N'); gags[0]['fn'](img, 'N', -1, T)
-        frame.paste(finish_panel(img, 0, T, False), (0, py))
-        top, sub, tstart, k = f"{name}'S DAY", 'WHAT COULD GO WRONG?', 0.0, -1
+        c = cold()
+        if c:
+            g = GAGS[c[0]]; img = bg(g['wall'], 'P'); sh = g['fn'](img, 'P', c[1] + T, T)
+        else:
+            img = bg(gags[0]['wall'], 'N'); gags[0]['fn'](img, 'N', -1, T); sh = 0
+        frame.paste(finish_panel(img, sh, T, False), (0, py))
+        top, sub, tstart, k = f"{name}'S DAY", 'WHAT COULD GO WRONG?', -1.0 if c else 0.0, -1
     elif T < end:
         k = int((T - INTRO) // DAYSEG); gl = T - INTRO - k * DAYSEG; g = gags[k]
         SPEAKER[0] = 'P'
@@ -4446,8 +4462,10 @@ def render_frame_raw(i):
     if T < INTRO:
         title = f'{A} VS {B}'; tstart = 0.0; g = gags[0]
         if SER: title = f"{SER[0]['name'].upper()} - EP {PLAN['ep']}"
+        c = cold()
+        if c: g = GAGS[c[0]]; tstart = -1.0   # yazı ilk karede tam
         for v, y in (('N', TOP), ('P', TOP + PH)):
-            img = bg(g['wall'], v); g['fn'](img, v, -1, T); frame.paste(finish_panel(img, 0, T, False), (0, y))
+            img = bg(g['wall'], v); sh = g['fn'](img, v, c[1] + T if c else -1, T); frame.paste(finish_panel(img, sh if c and v == 'P' else 0, T, False), (0, y))
     elif T < INTRO + GAG * len(gags):
         k = int((T - INTRO) // GAG); gl = T - INTRO - k * GAG; g = gags[k]
         title = g['title']; tstart = INTRO + k * GAG
@@ -4475,10 +4493,10 @@ def render_frame_raw(i):
     d.rectangle([0, TOP + PH - 5, W, TOP + PH + 5], fill=DARK)
     d.ellipse([W // 2 - 56, TOP + PH - 56, W // 2 + 56, TOP + PH + 56], fill=(255, 210, 50), outline=DARK, width=6)
     put_text_px(frame, 'VS', W // 2, TOP + PH + 2, 54, (255, 255, 255))
-    if T < INTRO:
+    if T < INTRO and not cold():
         put_text_px(frame, SER[1]['hook'][0] if SER else A, W // 2, TOP + 300, 130, (120, 235, 130), scale=back(seg(T, 0.0, 0.25)), rot=-5, max_w=1000)
         put_text_px(frame, SER[1]['hook'][1] if SER else B, W // 2, TOP + PH + 300, 130, (255, 90, 90), scale=back(seg(T, 0.45, 0.7)), rot=5, max_w=1000)
-    elif T >= INTRO + GAG * len(gags):
+    elif T >= INTRO + GAG * len(gags):   # kapanış
         tt = T - (INTRO + GAG * len(gags)); s = back(seg(tt, 0.1, 0.4)) * (1 + 0.05 * math.sin(tt * 8))
         put_text_px(frame, SER[1]['cliff'][0] if SER else 'COMMENT', W // 2, TOP + PH - 180, 110, (255, 230, 60), scale=s, rot=-4, max_w=940)
         put_text_px(frame, SER[1]['cliff'][1] if SER else '1 OR 2!', W // 2, TOP + PH + 170, 130, (255, 255, 255), scale=s, rot=4, max_w=940)
@@ -4716,9 +4734,15 @@ def audio_events():
     def say(t0, x, who='P'):
         if x is not None: vox.append((t0, x, who))
     pv = voice_pitch(); vs = PLAN.get('seed', 1)
-    for t0 in (0.0, 0.45): place(t0, sfx('pop'))
+    c = cold()
+    if c:
+        for ev in GAGS[c[0]]['P']:
+            if c[1] - 0.05 <= ev[0] < c[1] + INTRO - 0.1: place(max(0.0, ev[0] - c[1]), sfx(ev[1], *ev[2:]))
+        say(0.4, babble('yell', pv, vs + 99))
+    else:
+        for t0 in (0.0, 0.45): place(t0, sfx('pop'))
     if PLAN.get('format') == 'day':
-        say(0.6, catch_clip() if catch_clip() is not None else babble('talk', pv, vs))
+        if not c: say(0.6, catch_clip() if catch_clip() is not None else babble('talk', pv, vs))
         for k, key in enumerate(PLAN['gags']):
             g = GAGS[key]; base = INTRO + k * DAYSEG + 0.2
             place(base - 0.15, sfx('whoosh_s'))
