@@ -6619,6 +6619,22 @@
       "title": "The Snowman Booked a Beach Vacation ☃️",
       "privacy": "public",
       "film": "03"
+    },
+    {
+      "id": "bMNBXXck2eM",
+      "date": "2027-01-01 20:48",
+      "kind": "short",
+      "title": "Fizz's Chaotic Day: Darts & Smoothie 💀",
+      "privacy": "public",
+      "format": "day",
+      "cast": "fizz",
+      "gags": [
+        "darts",
+        "smoothie",
+        "selfie"
+      ],
+      "room": "gym",
+      "seed": 117592
     }
   ]
 }
