@@ -6714,6 +6714,24 @@
       "seed": 131613,
       "part2_of": "NfoITBqbc2k",
       "cold": 1
+    },
+    {
+      "id": "r7Lnk6Ksouk",
+      "date": "2027-01-02 20:50",
+      "kind": "short",
+      "title": "Part 2: Normal vs Psychopath 😂 Ice Cream & Chocolate",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "ziggy",
+      "gags": [
+        "icecream",
+        "chocolate",
+        "mirror"
+      ],
+      "room": "kitchen",
+      "seed": 223390,
+      "part2_of": "KWl2yULDRXM",
+      "cold": 1
     }
   ]
 }
