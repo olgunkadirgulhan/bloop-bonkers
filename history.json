@@ -6695,6 +6695,25 @@
           "jojo"
         ]
       ]
+    },
+    {
+      "id": "mtjRDFHFfM4",
+      "date": "2027-01-02 17:49",
+      "kind": "short",
+      "title": "Part 2: Normal vs Psychopath: Halloween Edition 🎃 (Pumpkin & Crates)",
+      "privacy": "public",
+      "format": "psycho",
+      "cast": "zip",
+      "gags": [
+        "pumpkin",
+        "crates",
+        "cactus",
+        "tiara"
+      ],
+      "room": "greenhouse",
+      "seed": 131613,
+      "part2_of": "NfoITBqbc2k",
+      "cold": 1
     }
   ]
 }
